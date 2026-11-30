@@ -13,7 +13,8 @@ int main(){
     std::cout<< vec[1] <<std::endl;
 
     std::vector<int> vect_int = {1,2}; 
-    vect_int.push_back(3.0);
+    vect_int.push_back(3.0); 
+    std::cout<<"size: "<< vect_int.size()<<"\n";
     std::cout<< vect_int.front() << " " << vect_int.back() << std::endl;
     return 0;
 }

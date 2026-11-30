@@ -39,3 +39,15 @@ After vec.reserve(100), vec.size() is still 0.
 
 Careful: vec.push_back(3.0) into std::vector<int> silently converts 3.0 to 3 (3.7 would also become 3).
 Compile with -Wall -Wextra -Wconversion to get a warning for this.
+
+Variables live in scope. all variables belong to the scope where they have been declared. this is the core of c++ memory system. 
+there are global scopes and there are local scopes too. the local scopes start with { and end with }.
+
+we use `const` keyword to declare a constant and can be used with any type whether it be int,float string etc. the compiler will guard it from any changes.
+`example:- const int ksomeint= 20;`
+
+we can create reference to any variable. for this we use '&' to state that a variable a reference
+eg- float& ref = original_variable;
+whatever happens to reference happens to the variable vice versa. 
+references are fast but they reduce the control so to avoid unwanted changes use `const`
+`eg- const float& ref = original_variable`
