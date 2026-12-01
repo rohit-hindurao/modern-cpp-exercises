@@ -1,53 +1,150 @@
-A variable = name + type + value, stored in memory. The type is fixed at compile time (unlike Python).
+# CPP-01 — Variables, Basic Types, Control Structures
 
-All character, integer and floating point types are arithmetic.
-Arithmetic operations: +, -, *, /
-Comparison: <, >, <=, >=, ==, != (return bool)
-a += 1 is the same as a = a + 1, same goes for -=, *=, /=
-Avoid == for floating point types (use a small tolerance instead)
+Bonn Modern C++ 2018, Lecture 1 · my notes
 
-Additional operations:
-OR: ||, AND: &&, NOT: !
-/ is integer division only when both sides are ints: 7 / 2 = 3, but 7.0 / 2 = 3.5
-% is modulo (remainder), works only on ints: 7 % 2 = 1
-Increment operator: a++ or ++a or a += 1
-Decrement operator: a-- or --a or a -= 1
+## Variables
 
-Strings are used to represent an array of characters. Check greet.cpp for strings.
-std::string can be concatenated using '+'.
-But "hello" + "world" (two plain literals) won't compile. At least one side must be a std::string.
+- Pattern: `TYPE name = value;`. The type can never change.
+- Always initialize: `int x;` holds garbage.
+- Naming (Google style): `snake_case`, start with a letter, meaningful names.
+- Don't put the type in the name (`int_count`) or use negatives (`is_not_ready`).
+- Case sensitive: `some_var` ≠ `some_Var`.
 
-Arrays: store a collection of items of the same type.
-#include <array> is used for std::array
-Whenever we define an array we need to specify its size, like in array.cpp we used array<float, 3>: 3 is the size of the array and float is the data type it holds.
-Size is fixed at compile time and can't change.
-Indexing in arrays starts at 0.
+## Built-in types
 
-Vectors: vectors are used the same way as arrays, but they don't have a fixed size, so they can grow and shrink when elements are added or removed. We can add as many elements as we want as long as memory can hold them.
-#include <vector> is used for std::vector
-Vectors are implemented as a dynamic table, i.e. a list of items that automatically grows or shrinks in memory as you add or remove elements.
-Access stored items just like in std::array.
-A new item can be added in one of two ways:
-a. vec.emplace_back(value): builds the item directly inside the vector
-b. vec.push_back(value): copies/moves an existing item into the vector
-For int and double both are the same.
+```cpp
+bool ready = false;
+char c = '\n';
+int count = 42;
+short small = 42;
+long big = 42;
+float f = 0.01f;     // f suffix = float
+double d = 0.01;     // default for decimals
+auto a = 13;         // int
+auto b = 13.0f;      // float
+auto e = 13.0;       // double
+```
 
-When a vector is full and we add more, it usually doubles its capacity (1, 2, 4, 8, 16...). Each time it grows, it allocates new memory and moves every element there. Many push_back or emplace_back operations can force this to happen many times, which slows the program down.
-The fix is simple: call reserve(n), which sets aside memory for n items in advance. n can be an approximate estimate. Check vectors.cpp: we estimated we might need 100 elements, so we reserved memory for 100 and there won't be any sudden expansion.
-reserve(n) only reserves memory, it doesn't add items: size() = items stored, capacity() = space reserved.
-After vec.reserve(100), vec.size() is still 0.
+## Operations
 
-Careful: vec.push_back(3.0) into std::vector<int> silently converts 3.0 to 3 (3.7 would also become 3).
-Compile with -Wall -Wextra -Wconversion to get a warning for this.
+- Arithmetic: `+ - * /`. Comparison: `< > <= >= == !=` returns bool.
+- `a += 1` = `a = a + 1` (same for `-= *= /=`).
+- Logic: `&&` and, `||` or, `!` not.
+- `7 / 3 == 2` (int division), `7 % 3 == 1` (remainder).
+- `a++`, `++a`, `a += 1` are the same on their own line.
+- Don't use `++` inside bigger expressions: `a = (a++) + ++b` is unreadable and buggy.
+- Avoid `==` on floats.
 
-Variables live in scope. all variables belong to the scope where they have been declared. this is the core of c++ memory system. 
-there are global scopes and there are local scopes too. the local scopes start with { and end with }.
+## Strings
 
-we use `const` keyword to declare a constant and can be used with any type whether it be int,float string etc. the compiler will guard it from any changes.
-`example:- const int ksomeint= 20;`
+```cpp
+#include <string>
+std::string hello = "Hello";
+std::string name = "";
+std::cin >> name;
+std::cout << hello + ", " + name + "!" << std::endl;
+```
 
-we can create reference to any variable. for this we use '&' to state that a variable a reference
-eg- float& ref = original_variable;
-whatever happens to reference happens to the variable vice versa. 
-references are fast but they reduce the control so to avoid unwanted changes use `const`
-`eg- const float& ref = original_variable`
+- `+` joins strings. `str.empty()` checks if empty.
+
+## std::array — fixed size
+
+```cpp
+#include <array>
+std::array<float, 3> arr = {1.0f, 2.0f, 3.0f};
+arr[0];        // first item, index starts at 0
+arr.size();    // 3
+arr.front();   // = arr[0]
+arr.back();    // = arr[arr.size() - 1]
+```
+
+## std::vector — size unknown
+
+```cpp
+#include <vector>
+std::vector<int> nums = {1, 2, 3};
+nums.emplace_back(4);   // preferred (C++11)
+nums.push_back(5);      // older, also fine
+nums.clear();           // remove everything
+```
+
+- Default container for collections.
+- If you know the size, `reserve(n)` first so the vector doesn't keep resizing:
+
+```cpp
+std::vector<std::string> vec;
+const int kIterNum = 100;
+vec.reserve(kIterNum);
+for (int i = 0; i < kIterNum; ++i) {
+  vec.emplace_back("hello");
+}
+```
+
+## Scope
+
+- Variables live inside the `{ }` where they're declared and die at the closing `}`.
+
+```cpp
+int main() {
+  float a = 13.13f;
+  {
+    auto b = a;   // b exists only in here
+  }               // b dies
+  return 0;
+}                 // a dies
+```
+
+## const
+
+- `const` = the compiler won't let it change.
+- Constant names: `k` + CamelCase → `kMaxSpeed`, `kWheelRadius`.
+- Tip: make everything `const` unless it has to change.
+
+## References
+
+- `&` makes an **alias**, another name for the same variable. No copy.
+
+```cpp
+int num = 42;
+int& ref = num;          // ref IS num
+const int& kRef = num;   // read-only alias
+ref = 0;                 // num is now 0, kRef shows 0
+```
+
+- Changes through the reference change the original.
+- Used to avoid copying big data (fast). Same idea as Python names pointing to one list.
+
+## Control structures
+
+```cpp
+if (battery > 50) {
+  // ...
+} else if (battery > 20) {
+  // ...
+} else {
+  // ...
+}
+
+switch (mode) {          // int or enum
+  case 1:
+    // ...
+    break;               // without break it falls into the next case
+  case 2:
+    // ...
+    break;
+  default:
+    // nothing matched
+}
+
+while (condition) { }    // unknown number of loops, watch for endless loops
+
+for (int i = 0; i < count; ++i) { }   // known number of loops
+
+for (const auto& value : container) { }   // range-based: every item, no index mistakes
+```
+
+- `break` exits the loop. `continue` skips to the next iteration.
+
+## References used
+
+C++ Core Guidelines · Google C++ Style Guide · cppreference.com
