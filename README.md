@@ -28,8 +28,8 @@ C++ practice for robotics software engineering (ROS 2, autonomous robots). Every
 | 0 | `ch00-01_basics/` | Compiling, variables, I/O, initialization (LearnCpp) | ✅ Done |
 | 0 | `ch02_functions/` | Functions and files (LearnCpp) | ✅ Done |
 | CPP-01 | `cpp01_variables_control/` | Variables, arithmetic types, strings, arrays, vectors, control structures | ✅ Done |
-| CPP-02 | `cpp02_functions_cmake/` | Compilation, debugging, functions, header/source, libraries, CMake | ⏳ In Progress |
-| CPP-03 | `cpp03_gtest_classes/` | Google Test, namespaces, classes | ⏳ |
+| CPP-02 | `cpp02_functions_cmake/` | Compilation, debugging, functions, header/source, libraries, CMake | ✅ Done |
+| CPP-03 | `cpp03_gtest_classes/` | Google Test, namespaces, classes | ⏳ In Progress |
 | CPP-04 | `cpp04_move_semantics/` | Move semantics, classes | ⏳ |
 | CPP-05 | `cpp05_polymorphism_io/` | Polymorphism, I/O, stringstreams, CMake find | ⏳ |
 | CPP-06 | `cpp06_static_pointers/` | Static, numbers, arrays, non-owning pointers, classes | ⏳ |
